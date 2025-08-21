@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Front-End Developer|Back-End Developer(MySQL)|Risk Management Enthusiast|Information Technology Graduate|Technical Problem Solver|Graphic Design">
+    <title>Awuah</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <!-- cdn for font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/svg-with-js.min.css" integrity="sha512-tH/tM7f0fSzizpUAOYEHEl+eRjXE0ScS/uLcLqO6VjdR/TCbiOZt+Cn6J/Ge4K4c5cTW+w3/x9igdcszKkkUNQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- cdn for fontawesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/fontawesome.min.css" integrity="sha512-J2Gce+WmOttffHOrVKLTlzxIalPXUMDbSfn5ADqp8Vj9EngnjNHr+jjiL3ZB8muEzo+K51gU10X+0eGqGNL7QA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Add this in your <head> section -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            font-size: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #5064be 0%, #9b67ce 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        hi{
+            font-family: 'Montserrat', Fantasy;
+        }
+        p{
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        .landing-container{
+            background-color:  rgba(255, 255, 255, 0.1);
+            /* backdrop-filter: blur(20px); */
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 60px 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            /* to add animation to the page */
+            animation: fadeInUp 1s ease;
+        }
+        /* followup of the animation */
+        @keyframes fadeInUp{
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to{
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .profile-image{
+            width: 120px;
+            height: 120px;
+            border-radius: 50%; 
+            margin: 0 auto 30px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            /* background: linear-gradient(45deg, #f0f0f0, #e0e0e0); */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #666;
+            transition: transform 0.3s ease;
+        }
+        .profile-image:hover{
+            transform: scale(1.05);
+        }
+        .profile-name{
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+        .theo{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+        }
+        .profile-title{
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            margin: 30px;
+            font-weight: 500;
+        }
+        .bio-text{
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-top: auto;
+        }
+
+        .social-links{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px , 1fr ));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        .social-link{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+            /* backdrop-filter: blur(10px); */
+        }
+        .social-link:hover{
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        .social-icon{
+            margin-right: 8px;
+            font-size: 18px;
+        }
+        /* Floating particles animation */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 8s infinite linear;
+        }
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; animation-delay: 1s; }
+        .particle:nth-child(3) { left: 30%; animation-delay: 2s; }
+        .particle:nth-child(4) { left: 40%; animation-delay: 3s; }
+        .particle:nth-child(5) { left: 50%; animation-delay: 4s; }
+        .particle:nth-child(6) { left: 60%; animation-delay: 5s; }
+        .particle:nth-child(7) { left: 70%; animation-delay: 6s; }
+        .particle:nth-child(8) { left: 80%; animation-delay: 7s; }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+
+    </style>
+</head>
+<body>
+    <!-- floating particles background -->
+     <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+     </div>
+
+     <div class="landing-container">
+        <!-- profile selection -->
+         <div class="profile-image">
+            <!-- image for the profile -->
+            <img src="images/theooooooo.jpg" alt="theooo" class="theo">
+         </div>
+         <div class="profile-info">
+            <h1 class="profile-name">Theophilus Awuah</h1>
+            <p1 class="profile-title">Front-End Developer|Back-End Developer(MySQL)|Risk Management Enthusiast|<br/>Information Technology Graduate|Technical Problem Solver|Graphic Design</p1>
+            <p class="bio-text">
+                I love building innovative web solutions and i enjoy connecting with people who share my passion for Tecchnolgy and Growth.<br/>I am always eager to learn, share ideas about my development and innovation.
+                Let's connect and create something amazing!
+            </p>
+         </div>
+         <!-- social media links -->
+          <div class="social-links">
+            <a href="https://www.linkedin.com/in/theophilus-awuah-aa694a259/" rel="noopener" target="_blank" class="social-link"> 
+                <span class="social-icon"><i class="fa-brands fa-linkedin"></i></span> LinkedIn
+            </a>
+
+            <a href="https://www.instagram.com/awuah.ei?igsh=MTgxYm9uazFsamNqbg%3D%3D&utm_source=qr" rel="noopener" target="_blank" class="social-link"> 
+                <span class="social-icon"><i class="fa-brands fa-instagram"></i></span>Instagram
+            </a>
+
+            <a href="https://x.com/AwuahMigos" rel="noopener" target="_blank" class="social-link"> 
+                <span class="social-icon"><i class="fa-brands fa-twitter"></i></span>Twitter
+            </a>
+
+            <a href="https://wa.me/233557422040" rel="noopener" target="_blank" class="social-link"> 
+                <span class="social-icon"><i class="fa-brands fa-whatsapp"></i></span>Whatsapp
+            </a>
+
+            <a href="mailto:awuahtheo99@gmail.com" rel="noopener" target="_blank" class="social-link"> 
+                <span class="social-icon"><i class="fa-regular fa-envelope"></i></span>gmail
+            </a>
+
+            <a href="tel:233557422040" rel="noopener" target="_blank" class="social-link"> 
+                <span class="social-icon"><i class="fas fa-phone"></i></span>phone
+            </a>
+
+            <a href="https://t.snapchat.com/6vKeZn5t" rel="noopener" target="_blank" class="social-link"> 
+                <span class="social-icon"><i class="fa-brands fa-snapchat"></i></span>Snapchat
+            </a>
+
+            <a href="https://github.com/Awuah-Baah22" rel="noopener" target="_blank" class="social-link"> 
+                <span class="social-icon"><i class="fa-brands fa-github"></i></span>GitHub
+            </a>       
+          </div>
+         </div>
+
+         <!-- Javascript  -->
+          <script>
+            //Adding smooth entrance animation
+            document.addEventListener('DOMContentLoaded', function() {
+            const socialLinks = document.querySelectorAll('.social-link');
+            
+            // Stagger animation for social links
+            socialLinks.forEach((link, index) => {
+                link.style.opacity = '0';
+                link.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    link.style.transition = 'all 0.6s ease';
+                    link.style.opacity = '1';
+                    link.style.transform = 'translateY(0)';
+                }, 300 + (index * 100));
+            });
+
+            // Add click analytics (optional)
+            socialLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    console.log(`Clicked: ${this.textContent.trim()}`);
+                });
+            });
+        });
+
+        // Add typing effect to bio (optional)
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            type();
+        }
+
+        // Uncomment to enable typing effect
+        setTimeout(() => {
+             const bioText = document.querySelector('.bio-text');
+             const originalText = bioText.textContent;
+             typeWriter(bioText, originalText, 30);
+         }, 1000);
+
+          </script>
+          
+           
+</body>
+</html>
